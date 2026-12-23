@@ -1,0 +1,27 @@
+name: Prices from Google Play
+# Once a day: reads the real prices and offers from Google Play into plans.json.
+# Needs the repository secret PLAY_SERVICE_ACCOUNT (see the publishing guide). Without it, nothing changes.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/play-prices.mjs
+        env:
+          PLAY_SERVICE_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT }}
+      - name: Save when something changed
+        run: |
+          git diff --quiet plans.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Prices from Google Play" plans.json
+          git push

@@ -1,0 +1,9 @@
+{
+  "source": "planned",
+  "updated": "2026-12-22",
+  "prices": {
+    "US": { "currency": "USD", "plus_lifetime": 5.99, "plus_yearly": 2.49, "pack_themes": 1.49 }
+  },
+  "trialDays": { "plus_yearly": 7 },
+  "offers": []
+}

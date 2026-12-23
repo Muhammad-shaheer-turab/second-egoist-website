@@ -1,7 +1,7 @@
 {
 const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
 // Plans and offers. The numbers come from plans.json, in the visitor's currency where we know it.
-const names = { plus_lifetime: 'Plus, lifetime', plus_yearly: 'Plus, yearly', pack_themes: 'Theme pack' };
+const names = { plus_lifetime: 'Plus, lifetime', plus_yearly: 'Plus, yearly', plus_monthly: 'Plus, monthly', pack_themes: 'Theme pack' };
 let P = window.PLANS;
 const money = (v, c) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: c }).format(v); } catch (e) { return c + ' ' + v; } };
 const country = c => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch (e) { return c; } };

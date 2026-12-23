@@ -2,7 +2,7 @@
 // The key (a Google service account, as JSON) comes from PLAY_SERVICE_ACCOUNT and is never written anywhere.
 import crypto from 'node:crypto'; import fs from 'node:fs'; import { pathToFileURL } from 'node:url';
 const APP = 'com.secondegoist', API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${APP}`;
-const PRODUCTS = ['plus_lifetime', 'plus_yearly', 'pack_themes'];
+const PRODUCTS = ['plus_lifetime', 'plus_yearly', 'plus_monthly', 'pack_themes'];
 const num = m => m ? Number(m.units || 0) + (m.nanos || 0) / 1e9 : null;
 const days = d => { const m = /^P(?:(\d+)W)?(?:(\d+)D)?$/.exec(d || ''); return m ? (m[1] || 0) * 7 + +(m[2] || 0) : 0; };
 

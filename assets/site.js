@@ -42,7 +42,7 @@ function setup() {
 if (P && ($('#country') || $('#offers'))) {
   setup();
   const u = window.FRESH || (location.protocol.startsWith('http') && !document.body.classList.contains('embed') ? 'plans.json' : '');
-  if (u) fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.prices) { P = j; setup(); } }).catch(() => {});
+  if (u) fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.prices && JSON.stringify(j) !== JSON.stringify(P)) { P = j; setup(); for (const el of all('[data-price]')) el.classList.add('fresh'); } }).catch(() => {});
 }
 // The little page that can be edited.
 const demo = $('#demo');
